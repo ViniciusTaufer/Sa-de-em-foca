@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUS — Saúde em Foco</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .sus-hero {
+      background: linear-gradient(135deg, #1a73c8, #27ae60);
+      color: white;
+      border-radius: 16px;
+      padding: 40px 36px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .sus-hero .hero-icon { font-size: 56px; margin-bottom: 12px; }
+    .sus-hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .sus-hero p { font-size: 15px; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+    .sus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    .principios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .principio-card {
+      background: white;
+      border-radius: 12px;
+      padding: 22px 20px;
+      border-left: 5px solid var(--azul);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s;
+    }
+    .principio-card:hover { transform: translateY(-3px); }
+    .principio-card.verde { border-left-color: var(--verde); }
+    .principio-card.laranja { border-left-color: #e67e22; }
+    .principio-card .pc-icon { font-size: 28px; margin-bottom: 10px; }
+    .principio-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; color: var(--texto); }
+    .principio-card p { font-size: 13px; color: var(--texto-light); line-height: 1.55; }
+
+    .nivel-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .nivel-1 { background: #e8f4fd; color: #1a73c8; }
+    .nivel-2 { background: #fff3e0; color: #e67e22; }
+    .nivel-3 { background: #fdecea; color: #e74c3c; }
+
+    .atencao-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .atencao-card {
+      background: white;
+      border-radius: 12px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+    .atencao-card .ac-icon { font-size: 32px; margin-bottom: 10px; }
+    .atencao-card h3 { font-size: 14px; font-weight: 800; margin-bottom: 8px; color: var(--texto); }
+    .atencao-card p { font-size: 12px; color: var(--texto-light); line-height: 1.5; }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      margin-top: 18px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--cinza-borda);
+    }
+    .tl-item {
+      position: relative;
+      padding-bottom: 24px;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -24px; top: 5px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--azul);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--azul);
+    }
+    .tl-item .tl-year {
+      font-size: 12px; font-weight: 800;
+      color: var(--azul); margin-bottom: 3px;
+    }
+    .tl-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; color: var(--texto); }
+    .tl-item p { font-size: 13px; color: var(--texto-light); }
+
+    .melhoria-card {
+      background: white;
+      border-radius: 12px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      border: 1px solid var(--cinza-borda);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .melhoria-card:hover { border-color: var(--verde); transform: translateX(4px); }
+    .melhoria-card .mc-icon {
+      font-size: 30px;
+      width: 52px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--verde-light);
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    .melhoria-card h3 { font-size: 15px; font-weight: 800; color: var(--texto); margin-bottom: 4px; }
+    .melhoria-card p { font-size: 13px; color: var(--texto-light); line-height: 1.55; }
+
+    .prioridade-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 700;
+      padding: 2px 9px; border-radius: 20px;
+      margin-top: 8px;
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .p-alta { background: #fdecea; color: #c0392b; }
+    .p-media { background: #fff3e0; color: #d35400; }
+    .p-baixa { background: #e8f8f0; color: #27ae60; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .stat-box {
+      background: linear-gradient(135deg, var(--azul-dark), var(--azul));
+      color: white;
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .stat-box.verde { background: linear-gradient(135deg, var(--verde-dark), var(--verde)); }
+    .stat-box .sb-num { font-size: 26px; font-weight: 800; line-height: 1; }
+    .stat-box .sb-label { font-size: 11px; opacity: 0.85; margin-top: 4px; line-height: 1.3; }
+
+    .info-box {
+      background: var(--azul-light);
+      border-left: 4px solid var(--azul);
+      border-radius: 8px;
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--texto);
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .info-box i { color: var(--azul); margin-top: 2px; flex-shrink: 0; }
+
+    @media (max-width: 480px) {
+      .principios-grid, .atencao-grid, .stats-row { grid-template-columns: 1fr; }
+      .sus-hero { padding: 28px 20px; }
+      .sus-hero h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPO -->
+  <header id="topo">
+    <a href="menu.html" class="topo-logo">
+      <span class="icon">💚</span> Saúde em Foco
+    </a>
+    <nav class="topo-nav" id="nav-links">
+      <a href="menu.html"><i class="fas fa-home"></i> Início</a>
+      <a href="alimentacao.html"><i class="fas fa-apple-alt"></i> Alimentação</a>
+      <a href="exercicios.html"><i class="fas fa-running"></i> Exercícios</a>
+      <a href="saude_mental.html"><i class="fas fa-brain"></i> Saúde Mental</a>
+      <a href="sus.html" class="ativo"><i class="fas fa-hospital"></i> SUS</a>
+      <a href="javascript:logout()" class="btn-sair"><i class="fas fa-sign-out-alt"></i> Sair</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="pagina">
+    <div class="container-wide">
+
+      <!-- Hero -->
+      <div class="sus-hero">
+        <div class="hero-icon">🏥</div>
+        <h1>Sistema Único de Saúde (SUS)</h1>
+        <p>Entenda como funciona o maior sistema público de saúde do mundo e como ele pode transformar a vida de milhões de brasileiros.</p>
+        <span class="sus-badge"><i class="fas fa-star"></i> Maior sistema público de saúde do mundo</span>
+      </div>
+
+      <!-- O que é o SUS -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">📋</span> O que é o SUS?</h2>
+        <p style="font-size:14px; color:var(--texto-light); line-height:1.7; margin-bottom:16px;">
+          O <strong>Sistema Único de Saúde (SUS)</strong> foi criado pela Constituição Federal de 1988 e regulamentado pela Lei nº 8.080/1990. É o sistema público de saúde brasileiro que garante atendimento <strong>gratuito, universal e integral</strong> a toda a população, independentemente de renda, raça, religião ou qualquer outra condição.
+        </p>
+        <p style="font-size:14px; color:var(--texto-light); line-height:1.7;">
+          O SUS é considerado um dos maiores e mais complexos sistemas de saúde pública do mundo, responsável por realizar mais de <strong>4 bilhões de atendimentos por ano</strong>, incluindo consultas, exames, cirurgias, vacinações e tratamentos de alta complexidade.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="sb-num">215M+</div>
+            <div class="sb-label">Brasileiros atendidos</div>
+          </div>
+          <div class="stat-box verde">
+            <div class="sb-num">4Bi+</div>
+            <div class="sb-label">Atendimentos por ano</div>
+          </div>
+          <div class="stat-box">
+            <div class="sb-num">5.570</div>
+            <div class="sb-label">Municípios cobertos</div>
+          </div>
+          <div class="stat-box verde">
+            <div class="sb-num">+300</div>
+            <div class="sb-label">Tipos de vacinas e medicamentos gratuitos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Princípios -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">⚖️</span> Princípios Fundamentais</h2>
+        <p style="font-size:14px; color:var(--texto-light); margin-bottom:4px;">O SUS é organizado em torno de três princípios doutrinários e três princípios organizativos:</p>
+        <div class="principios-grid">
+          <div class="principio-card">
+            <div class="pc-icon">🌍</div>
+            <h3>Universalidade</h3>
+            <p>Todo cidadão brasileiro tem direito ao atendimento pelo SUS, sem qualquer discriminação. A saúde é um direito de todos.</p>
+          </div>
+          <div class="principio-card verde">
+            <div class="pc-icon">🔄</div>
+            <h3>Integralidade</h3>
+            <p>O SUS deve atender o ser humano de forma integral, desde a prevenção até o tratamento de doenças complexas e reabilitação.</p>
+          </div>
+          <div class="principio-card laranja">
+            <div class="pc-icon">⚖️</div>
+            <h3>Equidade</h3>
+            <p>Tratar desigualmente os desiguais: quem mais precisa deve receber mais atenção para que todos alcancem o mesmo nível de saúde.</p>
+          </div>
+          <div class="principio-card">
+            <div class="pc-icon">🏛️</div>
+            <h3>Descentralização</h3>
+            <p>Distribuição de responsabilidades entre União, estados e municípios, com gestão mais próxima da população local.</p>
+          </div>
+          <div class="principio-card verde">
+            <div class="pc-icon">🤝</div>
+            <h3>Participação Social</h3>
+            <p>A população pode e deve participar da gestão do SUS por meio dos Conselhos de Saúde em todos os níveis.</p>
+          </div>
+          <div class="principio-card laranja">
+            <div class="pc-icon">🔗</div>
+            <h3>Regionalização e Hierarquização</h3>
+            <p>Os serviços são organizados por região e por nível de complexidade, formando uma rede integrada de atenção.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Níveis de Atenção -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">🏗️</span> Níveis de Atenção à Saúde</h2>
+        <p style="font-size:14px; color:var(--texto-light); margin-bottom:18px;">O SUS funciona em três níveis de complexidade, formando uma rede hierarquizada de cuidados:</p>
+        <div class="atencao-grid">
+          <div class="atencao-card">
+            <div class="ac-icon">🏠</div>
+            <span class="nivel-tag nivel-1">1º Nível</span>
+            <h3>Atenção Primária</h3>
+            <p>A porta de entrada do SUS. UBS (Unidades Básicas de Saúde), UPAs, ESF (Estratégia Saúde da Família). Cuida de 85% dos problemas de saúde da população.</p>
+          </div>
+          <div class="atencao-card">
+            <div class="ac-icon">🏥</div>
+            <span class="nivel-tag nivel-2">2º Nível</span>
+            <h3>Atenção Secundária</h3>
+            <p>Ambulatórios especializados e hospitais de médio porte. Atende casos que precisam de especialistas mas sem alta complexidade tecnológica.</p>
+          </div>
+          <div class="atencao-card">
+            <div class="ac-icon">🏨</div>
+            <span class="nivel-tag nivel-3">3º Nível</span>
+            <h3>Atenção Terciária</h3>
+            <p>Hospitais universitários e de grande porte. Realiza procedimentos de alta complexidade como transplantes, neurocirurgias e tratamentos oncológicos.</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <strong>Dica importante:</strong> Sempre comece pela UBS ou pelo médico de família do seu bairro. A atenção primária resolve a maioria dos problemas e pode encaminhar para especialistas quando necessário. Isso evita filas desnecessárias nos hospitais.
+          </div>
+        </div>
+      </div>
+
+      <!-- Histórico -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">📅</span> Como o SUS surgiu</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">1970s</div>
+            <h4>Movimento da Reforma Sanitária</h4>
+            <p>Médicos, intelectuais e movimentos sociais lutam por um sistema de saúde público, universal e democrático.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1986</div>
+            <h4>8ª Conferência Nacional de Saúde</h4>
+            <p>Marco histórico: mais de 4 mil participantes definem as bases do que seria o SUS. "Saúde como direito de todos e dever do Estado".</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1988</div>
+            <h4>Constituição Federal</h4>
+            <p>O artigo 196 garante que "a saúde é direito de todos e dever do Estado". O SUS nasce como conquista da democracia.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1990</div>
+            <h4>Lei Orgânica da Saúde</h4>
+            <p>As Leis 8.080 e 8.142 regulamentam o SUS, definindo sua estrutura, financiamento e participação da comunidade.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Hoje</div>
+            <h4>Sistema em constante evolução</h4>
+            <p>Com mais de 35 anos, o SUS é referência mundial em atenção primária, vacinação e vigilância epidemiológica.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sugestões de Melhoria -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">💡</span> Sugestões de Melhoria para o SUS</h2>
+        <p style="font-size:14px; color:var(--texto-light); margin-bottom:20px;">
+          Apesar de suas conquistas, o SUS enfrenta desafios que podem ser superados com investimento, gestão e inovação. Confira as principais propostas:
+        </p>
+
+        <div class="melhoria-card">
+          <div class="mc-icon">💻</div>
+          <div>
+            <h3>Digitalização e Prontuário Eletrônico Universal</h3>
+            <p>Implementar um sistema integrado de prontuário eletrônico em todo o país para que o histórico do paciente acompanhe qualquer atendimento, evitando exames duplicados e agilizando diagnósticos.</p>
+            <span class="prioridade-badge p-alta"><i class="fas fa-arrow-up"></i> Prioridade Alta</span>
+          </div>
+        </div>
+
+        <div class="melhoria-card">
+          <div class="mc-icon">🚑</div>
+          <div>
+            <h3>Fortalecimento da Atenção Primária</h3>
+            <p>Ampliar e fortalecer as Unidades Básicas de Saúde e os agentes comunitários, especialmente em regiões rurais e periferias, reduzindo a sobrecarga dos hospitais e o tempo de espera por atendimento.</p>
+            <span class="prioridade-badge p-alta"><i class="fas fa-arrow-up"></i> Prioridade Alta</span>
+          </div>
+        </div>
+
+        <div class="melhoria-card">
+          <div class="mc-icon">📱</div>
+          <div>
+            <h3>Telemedicina e Saúde Digital</h3>
+            <p>Expandir consultas por telemedicina para municípios pequenos e regiões remotas, reduzindo desigualdades de acesso a especialistas e diminuindo custos de deslocamento para os pacientes.</p>
+            <span class="prioridade-badge p-media"><i class="fas fa-minus"></i> Prioridade Média</span>
+          </div>
+        </div>
+
+        <div class="melhoria-card">
+          <div class="mc-icon">👩‍⚕️</div>
+          <div>
+            <h3>Valorização dos Profissionais de Saúde</h3>
+            <p>Melhorar salários, condições de trabalho e planos de carreira para médicos, enfermeiros e técnicos do SUS, especialmente em locais de difícil acesso, reduzindo a rotatividade e atraindo mais profissionais.</p>
+            <span class="prioridade-badge p-alta"><i class="fas fa-arrow-up"></i> Prioridade Alta</span>
+          </div>
+        </div>
+
+        <div class="melhoria-card">
+          <div class="mc-icon">🧠</div>
+          <div>
+            <h3>Rede de Atenção à Saúde Mental (RAPS)</h3>
+            <p>Ampliar os CAPSs (Centros de Atenção Psicossocial) e integrar a saúde mental à atenção básica, reduzindo estigmas e oferecendo suporte mais próximo à comunidade.</p>
+            <span class="prioridade-badge p-media"><i class="fas fa-minus"></i> Prioridade Média</span>
+          </div>
+        </div>
+
+        <div class="melhoria-card">
+          <div class="mc-icon">💰</div>
+          <div>
+            <h3>Financiamento Adequado e Transparente</h3>
+            <p>Garantir o cumprimento da Emenda Constitucional 95 com revisões periódicas, além de criar mecanismos de transparência e auditoria para reduzir corrupção e desperdício de recursos públicos.</p>
+            <span class="prioridade-badge p-alta"><i class="fas fa-arrow-up"></i> Prioridade Alta</span>
+          </div>
+        </div>
+
+        <div class="melhoria-card">
+          <div class="mc-icon">🔬</div>
+          <div>
+            <h3>Pesquisa e Inovação em Saúde Pública</h3>
+            <p>Investir em pesquisa nacional, produção de medicamentos genéricos e biotecnológicos no Brasil, reduzindo dependência externa e custos com insumos estratégicos para o SUS.</p>
+            <span class="prioridade-badge p-baixa"><i class="fas fa-arrow-down"></i> Prioridade Complementar</span>
+          </div>
+        </div>
+
+        <div class="melhoria-card">
+          <div class="mc-icon">🤝</div>
+          <div>
+            <h3>Maior Participação Social e Controle Cidadão</h3>
+            <p>Fortalecer os Conselhos Municipais de Saúde, promover educação em saúde nas escolas e incentivar a participação da população no planejamento e fiscalização dos serviços públicos de saúde.</p>
+            <span class="prioridade-badge p-media"><i class="fas fa-minus"></i> Prioridade Média</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Como acessar -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">🗺️</span> Como Acessar o SUS</h2>
+        <div class="principios-grid">
+          <div class="principio-card">
+            <div class="pc-icon">🏠</div>
+            <h3>1. Vá à UBS mais próxima</h3>
+            <p>Leve RG, CPF e comprovante de residência. Cadastre-se como paciente e receba um médico de família.</p>
+          </div>
+          <div class="principio-card verde">
+            <div class="pc-icon">📲</div>
+            <h3>2. Use o aplicativo Meu SUS Digital</h3>
+            <p>Acesse sua carteira de vacinação, resultados de exames e histórico de atendimentos pelo celular.</p>
+          </div>
+          <div class="principio-card laranja">
+            <div class="pc-icon">☎️</div>
+            <h3>3. Ligue 136</h3>
+            <p>A Central de Regulação do SUS orienta sobre serviços disponíveis, agendamentos e dúvidas sobre direitos.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="rodape">© 2025 Portal Saúde em Foco — Cuidando de você com informação.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

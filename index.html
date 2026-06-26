@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Saúde em Foco</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body { background: linear-gradient(135deg, #1a73c8 0%, #2a9df4 50%, #1abc9c 100%); min-height: 100vh; }
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+    .login-box {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+    }
+    .login-header {
+      background: linear-gradient(135deg, #1a73c8, #2a9df4);
+      color: white;
+      padding: 32px 36px 28px;
+      text-align: center;
+    }
+    .login-header .logo-icon { font-size: 40px; margin-bottom: 10px; }
+    .login-header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .login-header p { font-size: 14px; opacity: 0.85; }
+    .login-body { padding: 32px 36px; }
+    .login-body h2 { font-size: 20px; font-weight: 700; margin-bottom: 22px; color: #2c3e50; }
+    .input-icon-wrap { position: relative; margin-bottom: 16px; }
+    .input-icon-wrap i {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: #aaa; font-size: 15px;
+    }
+    .input-icon-wrap input {
+      width: 100%; padding: 12px 16px 12px 42px;
+      border: 2px solid #dde3ea; border-radius: 8px;
+      font-size: 15px; font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-icon-wrap input:focus {
+      border-color: #2a9df4; outline: none;
+      box-shadow: 0 0 0 3px rgba(42,157,244,0.15);
+    }
+    #erro-msg {
+      background: #fdecea; color: #b71c1c;
+      border-left: 4px solid #e74c3c;
+      padding: 12px 16px; border-radius: 8px;
+      font-size: 14px; margin-bottom: 16px;
+      display: none; align-items: center; gap: 8px;
+    }
+    .btn-login {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, #1a73c8, #2a9df4);
+      color: white; border: none; border-radius: 8px;
+      font-size: 16px; font-weight: 700; font-family: inherit;
+      cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+      margin-top: 6px;
+    }
+    .btn-login:hover { opacity: 0.92; transform: translateY(-1px); }
+    .login-footer { padding: 0 36px 28px; text-align: center; font-size: 14px; color: #7f8c8d; }
+    .login-footer a { color: #2a9df4; font-weight: 600; }
+    .divider-or { display: flex; align-items: center; gap: 10px; margin: 18px 0; color: #aaa; font-size: 13px; }
+    .divider-or::before, .divider-or::after { content: ''; flex: 1; border-top: 1px solid #dde3ea; }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-header">
+        <div class="logo-icon">💚</div>
+        <h1>Saúde em Foco</h1>
+        <p>Seu portal de saúde e bem-estar</p>
+      </div>
+      <div class="login-body">
+        <h2>Entrar na sua conta</h2>
+
+        <div id="erro-msg">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="erro-texto">Erro</span>
+        </div>
+
+        <form onsubmit="login(event)">
+          <div class="input-icon-wrap">
+            <i class="fas fa-envelope"></i>
+            <input id="login-usuario" type="email" placeholder="Seu e-mail" required />
+          </div>
+          <div class="input-icon-wrap">
+            <i class="fas fa-lock"></i>
+            <input id="login-senha" type="password" placeholder="Sua senha" required />
+          </div>
+
+          <label class="check-label" style="margin: 10px 0 14px;">
+            <input type="checkbox" required />
+            Li e aceito os <a href="#" style="margin-left:4px;">termos de uso</a>
+          </label>
+
+          <button type="submit" class="btn-login">
+            <i class="fas fa-sign-in-alt"></i> Entrar
+          </button>
+        </form>
+      </div>
+      <div class="login-footer">
+        <div class="divider-or">ou</div>
+        Ainda não tem conta?
+        <a href="cadastro.html">Cadastre-se gratuitamente</a>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    // Redirecionar se já logado
+    if (localStorage.getItem('usuarioLogado')) window.location.href = 'menu.html';
+
+    function mostrarErro(msg) {
+      const div = document.getElementById('erro-msg');
+      const txt = document.getElementById('erro-texto');
+      if (div && txt) { txt.textContent = msg; div.style.display = 'flex'; }
+    }
+  </script>
+</body>
+</html>

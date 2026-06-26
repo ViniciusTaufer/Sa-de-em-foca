@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre o Portal — Saúde em Foco</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .missao-card {
+      background: linear-gradient(135deg, var(--azul-dark), var(--azul));
+      color: white;
+      border-radius: 14px;
+      padding: 36px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .missao-card .m-icon { font-size: 48px; margin-bottom: 14px; }
+    .missao-card h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+    .missao-card p { font-size: 15px; opacity: 0.9; max-width: 500px; margin: 0 auto; }
+
+    .pilares-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .pilar-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      padding: 22px 18px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .pilar-card:hover { transform: translateY(-3px); }
+    .pilar-card .pi { font-size: 34px; margin-bottom: 10px; }
+    .pilar-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .pilar-card p { font-size: 13px; color: var(--texto-light); }
+
+    .links-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .nav-link-btn {
+      background: white;
+      border: 2px solid var(--cinza-borda);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--texto);
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .nav-link-btn:hover {
+      border-color: var(--azul);
+      color: var(--azul);
+      text-decoration: none;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+    .nav-link-btn .nl-icon { font-size: 24px; }
+  </style>
+</head>
+<body>
+  <!-- TOPO -->
+  <header id="topo">
+    <a href="menu.html" class="topo-logo">
+      <span class="icon">💚</span> Saúde em Foco
+    </a>
+    <nav class="topo-nav" id="nav-links">
+      <a href="menu.html"><i class="fas fa-home"></i> Início</a>
+      <a href="alimentacao.html"><i class="fas fa-apple-alt"></i> Alimentação</a>
+      <a href="exercicios.html"><i class="fas fa-running"></i> Exercícios</a>
+      <a href="saude_mental.html"><i class="fas fa-brain"></i> Saúde Mental</a>
+      <a href="sus.html"><i class="fas fa-hospital"></i> SUS</a>
+      <a href="javascript:logout()" class="btn-sair"><i class="fas fa-sign-out-alt"></i> Sair</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="pagina">
+    <div class="container-wide">
+
+      <!-- Missão -->
+      <div class="missao-card">
+        <div class="m-icon">💚</div>
+        <h2>Portal Saúde em Foco</h2>
+        <p>Um espaço dedicado à conscientização e promoção da saúde integral — física, nutricional e mental — com informação confiável, acessível e humanizada.</p>
+      </div>
+
+      <!-- Pilares -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">🏛️</span> Nossos Pilares</h2>
+        <div class="pilares-grid">
+          <div class="pilar-card">
+            <div class="pi">🥗</div>
+            <h4>Nutrição</h4>
+            <p>Guias alimentares práticos baseados nas diretrizes nutricionais brasileiras</p>
+          </div>
+          <div class="pilar-card">
+            <div class="pi">🏃</div>
+            <h4>Movimento</h4>
+            <p>Rotinas acessíveis para todos os níveis, com foco em saúde e bem-estar</p>
+          </div>
+          <div class="pilar-card">
+            <div class="pi">🧠</div>
+            <h4>Saúde Mental</h4>
+            <p>Ferramentas de autoconhecimento, técnicas de bem-estar e canais de apoio</p>
+          </div>
+          <div class="pilar-card">
+            <div class="pi">🤝</div>
+            <h4>Acessibilidade</h4>
+            <p>Informação clara e gratuita para todos, sem jargões técnicos desnecessários</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- O que você encontra -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">📋</span> O Que Você Encontra no Portal</h2>
+        <ul class="dicas-lista">
+          <li><span class="dica-icon">🥗</span><div><strong>Alimentação:</strong> Distribuição de macronutrientes, grupos alimentares, cardápios diários sugeridos e hábitos alimentares saudáveis.</div></li>
+          <li><span class="dica-icon">🏋️</span><div><strong>Exercícios:</strong> Tabela de exercícios por objetivo, semana de treino modelo, benefícios da atividade física e dicas de segurança.</div></li>
+          <li><span class="dica-icon">🧘</span><div><strong>Saúde Mental:</strong> Check-in emocional, sinais de alerta, práticas de bem-estar e canais de apoio psicossocial.</div></li>
+          <li><span class="dica-icon">👤</span><div><strong>Perfil Pessoal:</strong> Sistema de cadastro e login seguro para acompanhar sua jornada no portal.</div></li>
+          <li><span class="dica-icon">📱</span><div><strong>Design Responsivo:</strong> Acesse de qualquer dispositivo — computador, tablet ou celular — com a mesma experiência.</div></li>
+        </ul>
+      </div>
+
+      <!-- Aviso -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">⚕️</span> Aviso Importante</h2>
+        <div class="alerta alerta-info">
+          <i class="fas fa-stethoscope"></i>
+          As informações contidas neste portal têm caráter <strong>educativo e informativo</strong>. Elas não substituem a consulta com médicos, nutricionistas, psicólogos ou outros profissionais de saúde. Em caso de sintomas ou dúvidas específicas, procure sempre um especialista.
+        </div>
+        <p style="font-size:14px;color:var(--texto-light);margin-top:14px;">
+          As diretrizes e recomendações apresentadas são baseadas em orientações de saúde pública do Ministério da Saúde do Brasil e da Organização Mundial da Saúde (OMS).
+        </p>
+      </div>
+
+      <!-- Navegação rápida -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">🔗</span> Acesse Diretamente</h2>
+        <div class="links-nav">
+          <a href="alimentacao.html" class="nav-link-btn">
+            <span class="nl-icon">🥗</span> Alimentação
+          </a>
+          <a href="exercicios.html" class="nav-link-btn">
+            <span class="nl-icon">🏃</span> Exercícios
+          </a>
+          <a href="saude_mental.html" class="nav-link-btn">
+            <span class="nl-icon">🧠</span> Saúde Mental
+          </a>
+          <a href="menu.html" class="nav-link-btn">
+            <span class="nl-icon">🏠</span> Painel Inicial
+          </a>
+        </div>
+      </div>
+
+      <!-- Navegação -->
+      <div class="nav-paginas">
+        <a href="saude_mental.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> Saúde Mental</a>
+        <a href="menu.html" class="btn btn-primary"><i class="fas fa-home"></i> Voltar ao Início</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="rodape">© 2025 Portal Saúde em Foco — Cuidando de você com informação.</footer>
+
+  <script src="script.js"></script>
+  <script></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercícios — Saúde em Foco</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .beneficio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .beneficio-item {
+      background: var(--cinza-bg);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .beneficio-item .b-icon { font-size: 26px; margin-bottom: 8px; }
+    .beneficio-item strong { font-size: 14px; display: block; margin-bottom: 4px; }
+    .beneficio-item span { font-size: 12px; color: var(--texto-light); }
+
+    .semana-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .dia-card {
+      background: var(--cinza-bg);
+      border-radius: 8px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .dia-card .dia-nome { font-weight: 700; font-size: 11px; color: var(--texto-light); margin-bottom: 4px; }
+    .dia-card .dia-icone { font-size: 20px; margin-bottom: 4px; }
+    .dia-card .dia-treino { font-weight: 600; font-size: 11px; color: var(--texto); }
+    .dia-card.descanso { background: var(--verde-light); }
+    .dia-card.ativo { background: var(--azul-light); }
+
+    .nivel-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+    .nivel-iniciante { background: #d5f5e3; color: #1e8449; }
+    .nivel-moderado  { background: #fef9e7; color: #b7770d; }
+    .nivel-avancado  { background: #fdecea; color: #b03a2e; }
+
+    @media (max-width: 640px) {
+      .semana-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 420px) {
+      .semana-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPO -->
+  <header id="topo">
+    <a href="menu.html" class="topo-logo">
+      <span class="icon">💚</span> Saúde em Foco
+    </a>
+    <nav class="topo-nav" id="nav-links">
+      <a href="menu.html"><i class="fas fa-home"></i> Início</a>
+      <a href="alimentacao.html"><i class="fas fa-apple-alt"></i> Alimentação</a>
+      <a href="exercicios.html" class="ativo"><i class="fas fa-running"></i> Exercícios</a>
+      <a href="saude_mental.html"><i class="fas fa-brain"></i> Saúde Mental</a>
+      <a href="sus.html"><i class="fas fa-hospital"></i> SUS</a>
+      <a href="javascript:logout()" class="btn-sair"><i class="fas fa-sign-out-alt"></i> Sair</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="pagina">
+    <div class="container-wide">
+
+      <!-- Hero -->
+      <div class="page-hero" style="background: linear-gradient(135deg, #1e8449 0%, #27ae60 100%);">
+        <h1>🏃 Exercícios Físicos</h1>
+        <p>Mova-se todos os dias! A atividade física regular previne doenças, melhora o humor e aumenta sua qualidade de vida. Confira rotinas, dicas e tabelas de treino.</p>
+      </div>
+
+      <!-- Benefícios -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">✅</span> Benefícios da Atividade Física Regular</h2>
+        <div class="beneficio-grid">
+          <div class="beneficio-item">
+            <div class="b-icon">❤️</div>
+            <strong>Saúde Cardiovascular</strong>
+            <span>Fortalece o coração e melhora a circulação sanguínea</span>
+          </div>
+          <div class="beneficio-item">
+            <div class="b-icon">🧠</div>
+            <strong>Saúde Mental</strong>
+            <span>Libera endorfinas, reduzindo ansiedade e depressão</span>
+          </div>
+          <div class="beneficio-item">
+            <div class="b-icon">⚖️</div>
+            <strong>Peso Saudável</strong>
+            <span>Acelera o metabolismo e auxilia no controle do peso</span>
+          </div>
+          <div class="beneficio-item">
+            <div class="b-icon">💪</div>
+            <strong>Força Muscular</strong>
+            <span>Aumenta massa muscular e melhora postura e equilíbrio</span>
+          </div>
+          <div class="beneficio-item">
+            <div class="b-icon">😴</div>
+            <strong>Qualidade do Sono</strong>
+            <span>Auxilia a adormecer mais rápido e ter sono profundo</span>
+          </div>
+          <div class="beneficio-item">
+            <div class="b-icon">🦴</div>
+            <strong>Saúde Óssea</strong>
+            <span>Previne osteoporose e fortalece articulações</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela de Exercícios -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">📊</span> Guia de Exercícios por Objetivo</h2>
+        <div style="overflow-x:auto">
+          <table class="tabela-exercicios">
+            <thead>
+              <tr>
+                <th>Exercício</th>
+                <th>Tipo</th>
+                <th>Duração / Séries</th>
+                <th>Nível</th>
+                <th>Benefício Principal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>🚶 Caminhada</td>
+                <td>Aeróbico</td>
+                <td>30–45 min/dia</td>
+                <td><span class="nivel-badge nivel-iniciante">Iniciante</span></td>
+                <td>Cardio, mobilidade, humor</td>
+              </tr>
+              <tr>
+                <td>🏊 Natação</td>
+                <td>Aeróbico</td>
+                <td>30–60 min</td>
+                <td><span class="nivel-badge nivel-iniciante">Iniciante</span></td>
+                <td>Corpo inteiro, articulações</td>
+              </tr>
+              <tr>
+                <td>🚴 Ciclismo</td>
+                <td>Aeróbico</td>
+                <td>40–60 min</td>
+                <td><span class="nivel-badge nivel-iniciante">Iniciante</span></td>
+                <td>Pernas, cardio, baixo impacto</td>
+              </tr>
+              <tr>
+                <td>💪 Musculação</td>
+                <td>Resistência</td>
+                <td>3–4x/sem, 3 séries</td>
+                <td><span class="nivel-badge nivel-moderado">Moderado</span></td>
+                <td>Massa muscular, metabolismo</td>
+              </tr>
+              <tr>
+                <td>🧘 Yoga</td>
+                <td>Flexibilidade</td>
+                <td>45–60 min</td>
+                <td><span class="nivel-badge nivel-iniciante">Iniciante</span></td>
+                <td>Flexibilidade, equilíbrio, mente</td>
+              </tr>
+              <tr>
+                <td>🏋️ HIIT</td>
+                <td>Funcional</td>
+                <td>20–30 min, alta int.</td>
+                <td><span class="nivel-badge nivel-avancado">Avançado</span></td>
+                <td>Queima calórica intensa</td>
+              </tr>
+              <tr>
+                <td>🤸 Pilates</td>
+                <td>Core / Postura</td>
+                <td>50–60 min</td>
+                <td><span class="nivel-badge nivel-moderado">Moderado</span></td>
+                <td>Postura, core, equilíbrio</td>
+              </tr>
+              <tr>
+                <td>🏃 Corrida</td>
+                <td>Aeróbico</td>
+                <td>20–40 min</td>
+                <td><span class="nivel-badge nivel-moderado">Moderado</span></td>
+                <td>Cardio, pernas, mental</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Semana modelo -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">📆</span> Semana de Treino Sugerida</h2>
+        <p style="font-size:14px;color:var(--texto-light);margin-bottom:16px;">Modelo para nível intermediário. Adapte de acordo com sua condição física.</p>
+        <div class="semana-grid">
+          <div class="dia-card ativo">
+            <div class="dia-nome">SEG</div>
+            <div class="dia-icone">💪</div>
+            <div class="dia-treino">Musculação<br>Superior</div>
+          </div>
+          <div class="dia-card ativo">
+            <div class="dia-nome">TER</div>
+            <div class="dia-icone">🚴</div>
+            <div class="dia-treino">Cardio<br>40min</div>
+          </div>
+          <div class="dia-card ativo">
+            <div class="dia-nome">QUA</div>
+            <div class="dia-icone">💪</div>
+            <div class="dia-treino">Musculação<br>Inferior</div>
+          </div>
+          <div class="dia-card descanso">
+            <div class="dia-nome">QUI</div>
+            <div class="dia-icone">🧘</div>
+            <div class="dia-treino">Yoga /<br>Descanso</div>
+          </div>
+          <div class="dia-card ativo">
+            <div class="dia-nome">SEX</div>
+            <div class="dia-icone">🏋️</div>
+            <div class="dia-treino">Funcional<br>Full Body</div>
+          </div>
+          <div class="dia-card ativo">
+            <div class="dia-nome">SÁB</div>
+            <div class="dia-icone">🏃</div>
+            <div class="dia-treino">Corrida /<br>Caminhada</div>
+          </div>
+          <div class="dia-card descanso">
+            <div class="dia-nome">DOM</div>
+            <div class="dia-icone">😴</div>
+            <div class="dia-treino">Descanso<br>Total</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dicas de segurança -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">⚠️</span> Dicas de Segurança e Boas Práticas</h2>
+        <ul class="dicas-lista">
+          <li><span class="dica-icon">🩺</span><div><strong>Avaliação médica:</strong> Antes de iniciar qualquer programa, consulte um médico, especialmente se tiver doenças crônicas.</div></li>
+          <li><span class="dica-icon">🔥</span><div><strong>Aquecimento:</strong> Reserve 5–10 minutos para aquecimento antes de qualquer treino. Previne lesões.</div></li>
+          <li><span class="dica-icon">🧊</span><div><strong>Desaquecimento:</strong> Após o treino, faça alongamentos leves. Ajuda na recuperação muscular.</div></li>
+          <li><span class="dica-icon">💧</span><div><strong>Hidratação:</strong> Beba água antes, durante e após o exercício. Nunca treine desidratado.</div></li>
+          <li><span class="dica-icon">📈</span><div><strong>Progressão gradual:</strong> Aumente a intensidade e carga aos poucos. Respeite os limites do seu corpo.</div></li>
+          <li><span class="dica-icon">😴</span><div><strong>Descanso:</strong> Músculos crescem no repouso. Durma bem e respeite os dias de descanso.</div></li>
+        </ul>
+      </div>
+
+      <!-- Navegação -->
+      <div class="nav-paginas">
+        <a href="alimentacao.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> Alimentação</a>
+        <a href="saude_mental.html" class="btn btn-primary">Saúde Mental <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="rodape">© 2025 Portal Saúde em Foco — Cuidando de você com informação.</footer>
+
+  <script src="script.js"></script>
+  <script></script>
+</body>
+</html>

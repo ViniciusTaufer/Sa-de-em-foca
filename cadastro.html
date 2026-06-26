@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro — Saúde em Foco</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <!-- TOPO -->
+  <header id="topo">
+    <a href="index.html" class="topo-logo">
+      <span class="icon">💚</span> Saúde em Foco
+    </a>
+    <nav class="topo-nav" id="nav-links">
+      <a href="index.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="pagina">
+    <div class="container">
+
+      <div class="card">
+        <h1 class="page-title"><i class="fas fa-user-plus" style="color:var(--azul)"></i> Criar Conta</h1>
+        <p class="page-subtitle">Preencha os dados abaixo para acessar o Portal Saúde em Foco.</p>
+
+        <div id="erro-msg" class="alerta alerta-erro" style="display:none">
+          <i class="fas fa-exclamation-circle"></i> <span id="erro-texto"></span>
+        </div>
+
+        <form onsubmit="cadastrar(event)">
+
+          <!-- DADOS PESSOAIS -->
+          <div class="form-section-label">Dados Pessoais</div>
+
+          <div class="form-group">
+            <label>Nome completo</label>
+            <input id="cadastro-nome" type="text" placeholder="Ex.: Maria Silva" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>CPF</label>
+              <input id="cadastro-cpf" type="text" placeholder="000.000.000-00" maxlength="14"
+                oninput="mascaraCPF(this)" required />
+            </div>
+            <div class="form-group">
+              <label>Data de nascimento</label>
+              <input id="cadastro-nascimento" type="date" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Telefone / WhatsApp</label>
+              <input id="cadastro-telefone" type="tel" placeholder="(00) 00000-0000" maxlength="15"
+                oninput="mascaraTel(this)" required />
+            </div>
+            <div class="form-group">
+              <label>Sexo</label>
+              <select id="cadastro-sexo">
+                <option value="">Selecione</option>
+                <option value="Feminino">Feminino</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Outro">Outro</option>
+                <option value="Prefiro não informar">Prefiro não informar</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ACESSO -->
+          <div class="form-section-label">Dados de Acesso</div>
+
+          <div class="form-group">
+            <label>E-mail</label>
+            <input id="cadastro-email" type="email" placeholder="seu@email.com" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Senha</label>
+              <input id="cadastro-senha" type="password" placeholder="Mínimo 6 caracteres" required />
+            </div>
+            <div class="form-group">
+              <label>Confirmar senha</label>
+              <input id="cadastro-confirmar-senha" type="password" placeholder="Repita a senha" required />
+            </div>
+          </div>
+
+          <!-- ENDEREÇO -->
+          <div class="form-section-label">Endereço</div>
+
+          <div class="form-row">
+            <div class="form-group" style="flex:3">
+              <label>Rua / Avenida</label>
+              <input id="cadastro-rua" type="text" placeholder="Ex.: Av. Brasil" required />
+            </div>
+            <div class="form-group" style="flex:1">
+              <label>Número</label>
+              <input id="cadastro-numero" type="text" placeholder="123" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Bairro</label>
+              <input id="cadastro-bairro" type="text" placeholder="Ex.: Centro" required />
+            </div>
+            <div class="form-group">
+              <label>Cidade</label>
+              <input id="cadastro-cidade" type="text" placeholder="Ex.: São Paulo" required />
+            </div>
+          </div>
+
+          <label class="check-label">
+            <input type="checkbox" required />
+            Li e aceito os <a href="#" style="margin-left:4px;">termos de uso e política de privacidade</a>
+          </label>
+
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;">
+            <i class="fas fa-check-circle"></i> Criar minha conta
+          </button>
+        </form>
+
+        <hr class="divider" />
+        <p style="text-align:center; font-size:14px; color:var(--texto-light)">
+          Já tem uma conta? <a href="index.html">Fazer login</a>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="rodape">© 2025 Portal Saúde em Foco — Cuidando de você com informação.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

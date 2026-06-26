@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saúde Mental — Saúde em Foco</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .sinal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .sinal-item {
+      background: #fef9e7;
+      border-left: 4px solid #f0b429;
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .sinal-item .si { flex-shrink: 0; font-size: 18px; }
+
+    .pratica-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      padding: 22px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      border-left: 5px solid #8e44ad;
+    }
+    .pratica-num {
+      background: #8e44ad;
+      color: white;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px;
+      flex-shrink: 0;
+    }
+    .pratica-info h4 { font-size: 16px; font-weight: 700; margin-bottom: 5px; color: var(--texto); }
+    .pratica-info p { font-size: 14px; color: var(--texto-light); line-height: 1.5; }
+
+    .recurso-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .recurso-icon { font-size: 26px; flex-shrink: 0; }
+    .recurso-info strong { font-size: 15px; display: block; }
+    .recurso-info span { font-size: 13px; color: var(--texto-light); }
+    .recurso-tel {
+      margin-left: auto;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--azul);
+      white-space: nowrap;
+    }
+
+    .emocao-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    .emocao-btn {
+      background: var(--cinza-bg);
+      border: 2px solid var(--cinza-borda);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .emocao-btn:hover { border-color: #8e44ad; background: #f5eef8; }
+    .emocao-btn.selecionado { border-color: #8e44ad; background: #f5eef8; }
+    .emocao-btn .em { font-size: 26px; display: block; margin-bottom: 6px; }
+    #feedback-emocao {
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: #f5eef8;
+      border-radius: 8px;
+      border-left: 4px solid #8e44ad;
+      font-size: 14px;
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .recurso-tel { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPO -->
+  <header id="topo">
+    <a href="menu.html" class="topo-logo">
+      <span class="icon">💚</span> Saúde em Foco
+    </a>
+    <nav class="topo-nav" id="nav-links">
+      <a href="menu.html"><i class="fas fa-home"></i> Início</a>
+      <a href="alimentacao.html"><i class="fas fa-apple-alt"></i> Alimentação</a>
+      <a href="exercicios.html"><i class="fas fa-running"></i> Exercícios</a>
+      <a href="saude_mental.html" class="ativo"><i class="fas fa-brain"></i> Saúde Mental</a>
+      <a href="sus.html"><i class="fas fa-hospital"></i> SUS</a>
+      <a href="javascript:logout()" class="btn-sair"><i class="fas fa-sign-out-alt"></i> Sair</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="pagina">
+    <div class="container-wide">
+
+      <!-- Hero -->
+      <div class="page-hero" style="background: linear-gradient(135deg, #6c3483 0%, #8e44ad 100%);">
+        <h1>🧠 Saúde Mental</h1>
+        <p>Cuidar da mente é tão importante quanto cuidar do corpo. Explore técnicas de bem-estar, identifique sinais de alerta e encontre recursos de apoio.</p>
+      </div>
+
+      <!-- Check-in emocional -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">🤔</span> Como você está se sentindo hoje?</h2>
+        <p style="font-size:14px;color:var(--texto-light);margin-bottom:16px;">Clique na emoção que melhor representa como você está agora:</p>
+        <div class="emocao-grid">
+          <button class="emocao-btn" onclick="selecionarEmocao(this, '😄', 'Que ótimo! Aproveite esse momento positivo. Pratique gratidão e compartilhe sua alegria com quem você ama.')">
+            <span class="em">😄</span> Muito bem
+          </button>
+          <button class="emocao-btn" onclick="selecionarEmocao(this, '🙂', 'Bom dia a dia! Mantenha rotinas saudáveis, pratique exercícios e reserve momentos para o que gosta.')">
+            <span class="em">🙂</span> Bem
+          </button>
+          <button class="emocao-btn" onclick="selecionarEmocao(this, '😐', 'Tudo bem ter dias neutros. Tente fazer algo que te dê prazer, sair para caminhar ou conversar com alguém.')">
+            <span class="em">😐</span> Regular
+          </button>
+          <button class="emocao-btn" onclick="selecionarEmocao(this, '😔', 'Sinto muito. Em dias difíceis, converse com alguém de confiança. Não hesite em buscar apoio profissional.')">
+            <span class="em">😔</span> Triste
+          </button>
+          <button class="emocao-btn" onclick="selecionarEmocao(this, '😰', 'A ansiedade é muito comum. Tente respiração profunda agora: inspire 4s, segure 4s, expire 4s. Repita 3x.')">
+            <span class="em">😰</span> Ansioso(a)
+          </button>
+          <button class="emocao-btn" onclick="selecionarEmocao(this, '😤', 'Sentir raiva é humano. Respire fundo, afaste-se temporariamente da situação e retome quando se sentir calmo(a).')">
+            <span class="em">😤</span> Estressado(a)
+          </button>
+        </div>
+        <div id="feedback-emocao"></div>
+      </div>
+
+      <!-- Sinais de alerta -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">⚠️</span> Sinais de Que Você Pode Precisar de Ajuda</h2>
+        <p style="font-size:14px;color:var(--texto-light);margin-bottom:4px;">Reconhecer esses sinais é o primeiro passo para buscar apoio:</p>
+        <div class="sinal-grid">
+          <div class="sinal-item"><span class="si">😢</span><span>Tristeza persistente por mais de 2 semanas</span></div>
+          <div class="sinal-item"><span class="si">💤</span><span>Dificuldade para dormir ou dormir demais</span></div>
+          <div class="sinal-item"><span class="si">🍽️</span><span>Perda ou aumento excessivo de apetite</span></div>
+          <div class="sinal-item"><span class="si">😰</span><span>Ansiedade intensa ou crises de pânico frequentes</span></div>
+          <div class="sinal-item"><span class="si">👥</span><span>Isolamento social e afastamento das pessoas</span></div>
+          <div class="sinal-item"><span class="si">💭</span><span>Pensamentos negativos ou de auto-punição recorrentes</span></div>
+          <div class="sinal-item"><span class="si">⚡</span><span>Irritabilidade intensa e dificuldade de concentração</span></div>
+          <div class="sinal-item"><span class="si">🔋</span><span>Fadiga extrema sem causa física aparente</span></div>
+        </div>
+        <div class="alerta alerta-info" style="margin-top:16px">
+          <i class="fas fa-info-circle"></i>
+          Se você identificou vários desses sinais, procure um profissional de saúde mental. Buscar ajuda é sinal de coragem.
+        </div>
+      </div>
+
+      <!-- Práticas de bem-estar -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">🌿</span> Práticas de Bem-Estar Mental</h2>
+
+        <div class="pratica-card">
+          <div class="pratica-num">1</div>
+          <div class="pratica-info">
+            <h4>🧘 Mindfulness e Meditação</h4>
+            <p>Dedique 10–15 minutos diários para meditar. Foque na respiração, nos sons ao redor e nas sensações do corpo. Aplicativos como Headspace ou Calm podem ajudar no início.</p>
+          </div>
+        </div>
+        <div class="pratica-card">
+          <div class="pratica-num">2</div>
+          <div class="pratica-info">
+            <h4>📓 Journaling (Diário Emocional)</h4>
+            <p>Escrever sobre seus sentimentos e pensamentos ajuda a processá-los melhor. Reserve 5 minutos antes de dormir para registrar 3 acontecimentos positivos do dia.</p>
+          </div>
+        </div>
+        <div class="pratica-card">
+          <div class="pratica-num">3</div>
+          <div class="pratica-info">
+            <h4>🤝 Conexões Sociais</h4>
+            <p>Mantenha relações saudáveis. Ligue para amigos, participe de grupos sociais, evite o isolamento. A qualidade das relações influencia diretamente nossa saúde mental.</p>
+          </div>
+        </div>
+        <div class="pratica-card">
+          <div class="pratica-num">4</div>
+          <div class="pratica-info">
+            <h4>🏃 Exercícios Físicos</h4>
+            <p>A atividade física libera endorfinas, serotonina e dopamina — os hormônios do bem-estar. Mesmo uma caminhada de 20 minutos ao ar livre já faz diferença no humor.</p>
+          </div>
+        </div>
+        <div class="pratica-card">
+          <div class="pratica-num">5</div>
+          <div class="pratica-info">
+            <h4>📵 Desintoxicação Digital</h4>
+            <p>Limite o tempo nas redes sociais. Estabeleça horários sem telas, especialmente antes de dormir. O excesso de notícias negativas e comparações aumenta a ansiedade.</p>
+          </div>
+        </div>
+        <div class="pratica-card">
+          <div class="pratica-num">6</div>
+          <div class="pratica-info">
+            <h4>🙏 Gratidão e Propósito</h4>
+            <p>Praticar gratidão muda o foco mental para o positivo. Encontrar propósito nas atividades diárias, por menores que sejam, aumenta a sensação de bem-estar e pertencimento.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canais de apoio -->
+      <div class="card">
+        <h2 class="section-title"><span class="icon">📞</span> Canais de Apoio e Ajuda</h2>
+        <div class="alerta alerta-verde" style="margin-bottom:16px">
+          <i class="fas fa-heart"></i>
+          Você não está sozinho(a). Em casos de crise, não hesite em pedir ajuda.
+        </div>
+
+        <div class="recurso-card">
+          <span class="recurso-icon">🆘</span>
+          <div class="recurso-info">
+            <strong>CVV — Centro de Valorização da Vida</strong>
+            <span>Apoio emocional e prevenção ao suicídio, 24h por dia</span>
+          </div>
+          <span class="recurso-tel">188</span>
+        </div>
+        <div class="recurso-card">
+          <span class="recurso-icon">🏥</span>
+          <div class="recurso-info">
+            <strong>CAPS — Centro de Atenção Psicossocial</strong>
+            <span>Atendimento gratuito pelo SUS. Procure a unidade mais próxima.</span>
+          </div>
+          <span class="recurso-tel">SUS</span>
+        </div>
+        <div class="recurso-card">
+          <span class="recurso-icon">💬</span>
+          <div class="recurso-info">
+            <strong>UBS — Unidade Básica de Saúde</strong>
+            <span>Atendimento com psicólogo e assistente social pelo SUS</span>
+          </div>
+          <span class="recurso-tel">UBS</span>
+        </div>
+        <div class="recurso-card">
+          <span class="recurso-icon">🌐</span>
+          <div class="recurso-info">
+            <strong>CVV Online</strong>
+            <span>Chat de apoio emocional disponível em cvv.org.br</span>
+          </div>
+          <span class="recurso-tel">cvv.org.br</span>
+        </div>
+      </div>
+
+      <!-- Navegação -->
+      <div class="nav-paginas">
+        <a href="exercicios.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> Exercícios</a>
+        <a href="informacoes.html" class="btn btn-primary">Sobre o Portal <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="rodape">© 2025 Portal Saúde em Foco — Cuidando de você com informação.</footer>
+
+  <script src="script.js"></script>
+  <script>
+    selecionarEmocao(btn, emoji, msg) {
+      document.querySelectorAll('.emocao-btn').forEach(b => b.classList.remove('selecionado'));
+      btn.classList.add('selecionado');
+      const fb = document.getElementById('feedback-emocao');
+      fb.innerHTML = `<strong>${emoji}</strong> ${msg}`;
+      fb.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
